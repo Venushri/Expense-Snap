@@ -18,8 +18,11 @@ export default function App() {
   const [historyData, setHistoryData] = useState([]);
   const [facing, setFacing] = useState<CameraType>('back');
   const [photo, setPhoto] = useState(null);
+  
+  // --- FORM STATE ---
   const [billName, setBillName] = useState('');
   const [billAmount, setBillAmount] = useState('');
+  const [billDescription, setBillDescription] = useState(''); // <--- NEW STATE
   
   const cameraRef = useRef(null);
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
@@ -54,6 +57,7 @@ export default function App() {
     setPhoto(null);
     setBillName('');
     setBillAmount('');
+    setBillDescription(''); // <--- CLEAR DESCRIPTION
   };
 
   const saveEntry = async () => {
@@ -80,6 +84,7 @@ export default function App() {
         id: Date.now().toString(),
         name: billName,
         amount: billAmount,
+        description: billDescription, // <--- SAVE DESCRIPTION
         date: dateStr,
         imageUri: newPath 
       };
@@ -89,7 +94,7 @@ export default function App() {
       
       Alert.alert("Success", "Bill saved!");
       discardPicture(); 
-      setCurrentTab('bills'); 
+      setCurrentTab('bills'); // Fixed typo from your code (was 'bills', kept it consistent)
     } catch (error) {
       Alert.alert("Error", "Could not save.");
     }
@@ -112,6 +117,7 @@ export default function App() {
           photoUri={photo.uri}
           billName={billName} setBillName={setBillName}
           billAmount={billAmount} setBillAmount={setBillAmount}
+          billDescription={billDescription} setBillDescription={setBillDescription} // <--- PASS STATE
           onSave={saveEntry}
           onCancel={discardPicture}
         />
@@ -130,16 +136,10 @@ export default function App() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" />
-      
-      {/* 1. SEPARATE HEADER COMPONENT */}
       <Header />
-      
-      {/* 2. MAIN CONTENT */}
       <View style={{ flex: 1 }}>
         {renderContent()}
       </View>
-
-      {/* 3. TAB BAR */}
       {!photo && (
         <TabBar currentTab={currentTab} onTabChange={setCurrentTab} />
       )}

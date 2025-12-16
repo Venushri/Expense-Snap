@@ -1,50 +1,93 @@
-# Welcome to your Expo app 👋
+# Expense Snap
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**A modern, reliable, and privacy-focused expense tracker built with React Native.**
 
-## Get started
+ExpenseSnap helps freelancers and individuals digitize physical receipts instantly. Instead of relying on flaky AI text recognition, ExpenseSnap focuses on **speed and reliability**: snap a photo, manually tag it with accurate details, and save it permanently to your device's gallery and local database.
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
 
-2. Start the app
+## Key Features
 
-   ```bash
-   npx expo start
-   ```
+* **Custom Camera Interface:** A sleek, custom-built viewfinder for capturing receipts with a focus overlay.
+* **Detailed Entry:** Add Bill Name, Amount, and an optional **Description** for context.
+* **Local Persistence:** All data is stored locally using `AsyncStorage`. No internet connection required.
+* **Image Management:** Automatically renames and moves receipt images to the system's secure app cache or gallery.
+* **Monthly Dashboard:** A beautiful "Olive & Pink" dashboard that automatically sums up expenses for the current month.
+* **CRUD Operations:** Create, Read and Delete expenses easily.
+* **Modern UI:** A boutique aesthetic using a "Blush Pink & Olive Green" color palette.
 
-In the output, you'll find options to open the app in a
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Screenshots
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
+| Scan Receipt | Add Details | History Dashboard |
+|:---:|:---:|:---:|
+| <img src="./assets/screenshot1.png" width="200" /> | <img src="./assets/screenshot2.png" width="200" /> | <img src="./assets/screenshot3.png" width="200" /> |
 
-When you're ready, run:
+
+## Tech Stack
+
+* **Framework:** [React Native](https://reactnative.dev/) (Expo)
+* **Language:** TypeScript / JavaScript
+* **Storage:** `@react-native-async-storage/async-storage`
+* **Camera:** `expo-camera`
+* **File System:** `expo-file-system` & `expo-media-library`
+* **Icons:** `Ionicons` (@expo/vector-icons)
+
+Dependencies are listed in package.json.
+
+
+## Project Structure
+
+We utilize a **Component-Based Architecture** to keep the code clean and maintainable.
 
 ```bash
-npm run reset-project
+ExpenseSnap/
+├── app/
+│   ├── index.tsx           # Main Logic Controller (State & Data Handling)
+│   └── _layout.tsx         # Root Layout
+├── components/
+│   ├── CameraScanner.tsx   # Custom Camera Viewfinder
+│   ├── ExpenseForm.tsx     # Input Form (Name, Amount, Description)
+│   ├── HistoryList.tsx     # Dashboard, List View, Monthly Calculation
+│   ├── Header.tsx          # App Header component
+│   └── TabBar.tsx          # Custom Bottom Navigation
+├── assets/                 # Images and Icons
+└── package.json            # Dependencies
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Installation & Setup
 
-## Learn more
+1. Clone the repository
+```bash
+git clone [https://github.com/your-username/ExpenseSnap.git](https://github.com/your-username/ExpenseSnap.git)
 
-To learn more about developing your project with Expo, look at the following resources:
+cd ExpenseSnap
+```
+2. Install dependencies:
+```bash
+npm install
+```
+3. Install Expo libraries:
+```bash
+npx expo install expo-camera expo-media-library expo-file-system @react-native-async-storage/async-storage
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+4. Run the app:
+```bash
+npx expo start
+```
 
-## Join the community
+5. Scan the QR code with your phone (using Expo Go) or run on an emulator/simulator.
 
-Join our community of developers creating universal apps.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Permissions
+
+The app requires:
+- Camera — to capture receipt images (expo-camera).
+- Media Library — to save images to device storage (expo-media-library).
+
+
+---
+
+Built with ❤️ using React Native & Expo.
